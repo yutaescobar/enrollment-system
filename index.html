@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enrollment System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+ 
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">AS</div>
+      <span>AppSys</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="students">
+        <i class="fas fa-user-graduate"></i><span>Students</span>
+      </a>
+      <a href="#" class="nav-item" data-page="subjects">
+        <i class="fas fa-book-open"></i><span>Subjects</span>
+      </a>
+      <a href="#" class="nav-item" data-page="faculty">
+        <i class="fas fa-chalkboard-teacher"></i><span>Faculty</span>
+      </a>
+      <a href="#" class="nav-item" data-page="enrollment">
+        <i class="fas fa-list-check"></i><span>Enrollment</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <i class="fas fa-circle-info"></i>
+      <span>IT226 Activity</span>
+    </div>
+  </aside>
+
+  
+  <main class="main-content">
+
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="pageTitle">Student Management</div>
+      <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search..." />
+      </div>
+    </header>
+
+  
+    <section class="page active" id="page-students">
+      <div class="page-header">
+        <h1>Student Profiles</h1>
+        <button class="btn-primary" onclick="openModal('modal-add-student')">
+          <i class="fas fa-plus"></i> Add Student
+        </button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="studentTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Photo</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <section class="page" id="page-subjects">
+      <div class="page-header">
+        <h1>Subject Management</h1>
+        <button class="btn-primary" onclick="openModal('modal-add-subject')">
+          <i class="fas fa-plus"></i> Add Subject
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filterFaculty" onchange="filterSubjects()">
+          <option value="">Filter by Faculty</option>
+        </select>
+        <select id="filterDay" onchange="filterSubjects()">
+          <option value="">Filter by Day</option>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="subjectTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Code</th>
+              <th>Subject Name</th>
+              <th>Schedule</th>
+              <th>Faculty</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="subjectTableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  
+    <section class="page" id="page-faculty">
+      <div class="page-header">
+        <h1>Faculty Management</h1>
+        <button class="btn-primary" onclick="openModal('modal-add-faculty')">
+          <i class="fas fa-plus"></i> Add Faculty
+        </button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="facultyTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="facultyTableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <section class="page" id="page-enrollment">
+      <div class="page-header">
+        <h1>Enrollment Management</h1>
+        <button class="btn-primary" onclick="openModal('modal-enroll')">
+          <i class="fas fa-plus"></i> Enroll Student
+        </button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="enrollmentTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Subject</th>
+              <th>Schedule</th>
+              <th>Faculty</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="enrollmentTableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+ 
+
+ 
+  <div class="modal-overlay" id="modal-add-student">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="studentModalTitle">Add New Student</h2>
+        <button class="modal-close" onclick="closeModal('modal-add-student')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="studentId" />
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="studentName" placeholder="Enter full name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="studentEmail" placeholder="Enter email" />
+        </div>
+        <div class="form-group">
+          <label>Course / Program</label>
+          <select id="studentCourse">
+            <option value="">Select Course</option>
+            <option value="BSIT">BSIT</option>
+            <option value="BSEd">BSEd</option>
+            <option value="BSABE">BSABE</option>
+            <option value="BTVTEd">BTVTEd</option>
+            <option value="BECEd">BECEd</option>
+            <option value="BSNEd">BSNEd</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Profile Picture</label>
+          <div class="file-upload-area" id="fileUploadArea">
+            <input type="file" id="studentPhoto" accept="image/*" onchange="previewPhoto(event)" />
+            <div class="file-upload-content">
+              <img id="photoPreview" src="" alt="" style="display:none;" />
+              <div id="fileUploadPlaceholder">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Click to upload photo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" onclick="closeModal('modal-add-student')">Cancel</button>
+          <button class="btn-primary" onclick="saveStudent()">Save Student</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal-overlay" id="modal-add-subject">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="subjectModalTitle">Add New Subject</h2>
+        <button class="modal-close" onclick="closeModal('modal-add-subject')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="subjectId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject Code</label>
+            <input type="text" id="subjectCode" placeholder="e.g. IT226" />
+          </div>
+          <div class="form-group">
+            <label>Subject Name</label>
+            <input type="text" id="subjectName" placeholder="Enter subject name" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Day</label>
+            <select id="subjectDay">
+              <option value="">Select Day</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="text" id="subjectTime" placeholder="e.g. 08:00 AM - 10:00 AM" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Assign Faculty</label>
+          <select id="subjectFaculty">
+            <option value="">Select Faculty</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" onclick="closeModal('modal-add-subject')">Cancel</button>
+          <button class="btn-primary" onclick="saveSubject()">Save Subject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal-overlay" id="modal-add-faculty">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="facultyModalTitle">Add New Faculty</h2>
+        <button class="modal-close" onclick="closeModal('modal-add-faculty')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="facultyId" />
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="facultyName" placeholder="Enter faculty name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="facultyEmail" placeholder="Enter email" />
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" id="facultyDept" placeholder="e.g. BSIT" />
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" onclick="closeModal('modal-add-faculty')">Cancel</button>
+          <button class="btn-primary" onclick="saveFaculty()">Save Faculty</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal-overlay" id="modal-enroll">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Enroll Student</h2>
+        <button class="modal-close" onclick="closeModal('modal-enroll')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Select Student</label>
+          <select id="enrollStudent">
+            <option value="">Select Student</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Subject</label>
+          <select id="enrollSubject">
+            <option value="">Select Subject</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" onclick="closeModal('modal-enroll')">Cancel</button>
+          <button class="btn-primary" onclick="saveEnrollment()">Enroll</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal-overlay" id="modal-view-student">
+    <div class="modal modal-view">
+      <div class="modal-header">
+        <h2>Student Profile</h2>
+        <button class="modal-close" onclick="closeModal('modal-view-student')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="viewStudentBody">
+      </div>
+    </div>
+  </div>
+
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle" id="toastIcon"></i>
+    <span id="toastMsg">Success!</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
